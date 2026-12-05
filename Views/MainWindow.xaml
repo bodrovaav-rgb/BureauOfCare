@@ -1,0 +1,175 @@
+﻿<Window x:Class="BureauOfCare.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Бюро заботы" Height="700" Width="1200"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource ColorBackground}"
+        FontFamily="{StaticResource Montserrat}">
+
+    <Window.Resources>
+        <!-- Стиль для кнопок бокового меню -->
+        <Style x:Key="SideMenuButton" TargetType="Button">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Margin" Value="0,5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Foreground" Value="{StaticResource ColorAccentPink}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <!-- ОСНОВНОЙ КОНТЕНТ (справа) -->
+        <!-- Свойство Margin будет плавно меняться с 260 (когда меню открыто) на 0 (когда закрыто) -->
+        <Grid x:Name="MainContentGrid">
+            <Grid.Style>
+                <Style TargetType="Grid">
+                    <Setter Property="Margin" Value="260,0,0,0"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsMenuCollapsed}" Value="True">
+                            <DataTrigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <ThicknessAnimation Storyboard.TargetProperty="Margin" To="0,0,0,0" Duration="0:0:0.3" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </DataTrigger.EnterActions>
+                            <DataTrigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <ThicknessAnimation Storyboard.TargetProperty="Margin" To="260,0,0,0" Duration="0:0:0.3" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </DataTrigger.ExitActions>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Grid.Style>
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="60"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Шапка -->
+            <Border Grid.Row="0" Background="{StaticResource ColorHeaderBg}">
+                <Grid>
+                    <Button Command="{Binding ToggleMenuCommand}" 
+                            Background="Transparent" BorderThickness="0" 
+                            Width="40" Height="40" HorizontalAlignment="Left" Margin="10,0,0,0" Cursor="Hand">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Content" Value="❮"/>
+                                <Setter Property="FontSize" Value="24"/>
+                                <Setter Property="Foreground" Value="White"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsMenuCollapsed}" Value="True">
+                                        <Setter Property="Content" Value="☰"/>
+                                        <Setter Property="Foreground" Value="{StaticResource ColorAccentPink}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,20,0">
+
+                        <!-- Если пользователь НЕ авторизован (CurrentUser == null) -->
+                        <Button Content="Войти" Command="{Binding OpenAuthCommand}" Foreground="White" Background="Transparent" BorderThickness="0" FontSize="14" Cursor="Hand">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding CurrentUser}" Value="{x:Null}">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+
+                        <!-- Если пользователь АВТОРИЗОВАН -->
+                        <TextBlock Text="{Binding CurrentUser.Name, StringFormat='Привет, {0}!'}" Foreground="White" FontSize="14" VerticalAlignment="Center">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding CurrentUser}" Value="{x:Null}">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+
+                        <!-- Кнопка Корзины (видна всегда) -->
+                        <Button Content="Корзина" Command="{Binding NavigateCommand}" CommandParameter="Cart" Foreground="{StaticResource ColorAccentPink}" Background="Transparent" BorderThickness="0" Margin="20,0,0,0" FontSize="14" Cursor="Hand"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <ContentControl Grid.Row="1" Content="{Binding CurrentView}"/>
+        </Grid>
+
+        <!-- БОКОВОЕ МЕНЮ (слева, поверх контента) -->
+        <Border Width="260" HorizontalAlignment="Left" Background="{StaticResource ColorHeaderBg}">
+            <Border.RenderTransform>
+                <TranslateTransform X="0" />
+            </Border.RenderTransform>
+
+            <Border.Style>
+                <Style TargetType="Border">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsMenuCollapsed}" Value="True">
+                            <DataTrigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <!-- Меню уезжает влево за край экрана -->
+                                        <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" 
+                                                         To="-260" Duration="0:0:0.3" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </DataTrigger.EnterActions>
+                            <DataTrigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <!-- Меню выезжает обратно -->
+                                        <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" 
+                                                         To="0" Duration="0:0:0.3" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </DataTrigger.ExitActions>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+
+            <StackPanel Margin="10,20,10,0">
+                <TextBlock Text="Бюро заботы" Style="{StaticResource HeaderText}" Foreground="{StaticResource ColorAccentPink}" 
+                           FontSize="22" Margin="0,0,0,30" HorizontalAlignment="Center"/>
+
+                <Button Content="Главная" Style="{StaticResource SideMenuButton}" Command="{Binding NavigateCommand}" CommandParameter="Home"/>
+                <Button Content="О магазине" Style="{StaticResource SideMenuButton}" Command="{Binding NavigateCommand}" CommandParameter="About"/>
+                <Button Content="Доставка" Style="{StaticResource SideMenuButton}" Command="{Binding NavigateCommand}" CommandParameter="Delivery"/>
+                <Button Content="Наши адреса" Style="{StaticResource SideMenuButton}" Command="{Binding NavigateCommand}" CommandParameter="Addresses"/>
+                <Button Content="Контакты" Style="{StaticResource SideMenuButton}" Command="{Binding NavigateCommand}" CommandParameter="Contacts"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

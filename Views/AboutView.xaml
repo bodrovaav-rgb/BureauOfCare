@@ -1,0 +1,97 @@
+﻿<UserControl x:Class="BureauOfCare.Views.AboutView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="40" MaxWidth="1000">
+
+            <!-- Блок О НАС -->
+            <Grid Margin="0,0,0,120">
+                <!-- Увеличили отступ снизу в 2 раза -->
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="400"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Margin="0,0,40,0" VerticalAlignment="Center">
+                    <TextBlock Text="О магазине «Бюро заботы»" Style="{StaticResource HeaderText}" FontSize="30" Margin="0,0,0,20"/>
+
+                    <TextBlock TextWrapping="Wrap" FontSize="12" LineHeight="18" Margin="0,0,0,15" Foreground="{StaticResource ColorDarkText}">
+                        Мы — команда настоящих любителей животных, которые решили создать пространство, где забота о питомцах становится простой и приятной. Наш магазин появился в 2024 году с простой идеей: предложить владельцам только качественные товары, которые мы проверили на своих собственных любимцах.
+                    </TextBlock>
+
+                    <TextBlock TextWrapping="Wrap" FontSize="12" LineHeight="18" Margin="0,0,0,15" Foreground="{StaticResource ColorDarkText}">
+                        В «Бюро заботы» вы найдете всё необходимое: от сбалансированного питания и уютных лежанок до развивающих игрушек и средств по уходу. Мы работаем только с проверенными брендами и всегда готовы помочь вам с выбором.
+                    </TextBlock>
+
+                    <TextBlock TextWrapping="Wrap" FontSize="12" LineHeight="18" Foreground="{StaticResource ColorDarkText}">
+                        Наша главная ценность — это доверие. Мы искренне верим, что счастливый питомец начинается с заботливого хозяина, и делаем всё, чтобы помочь вам в этом.
+                    </TextBlock>
+                </StackPanel>
+
+                <Border Grid.Column="1" CornerRadius="10" ClipToBounds="True" Height="350" VerticalAlignment="Center">
+                    <Image Source="/Source/Images/about_us.jpg" Stretch="UniformToFill"/>
+                </Border>
+            </Grid>
+
+            <!-- Блок ОТЗЫВЫ -->
+            <TextBlock Text="Отзывы наших клиентов" Style="{StaticResource HeaderText}" FontSize="24" Margin="0,0,0,60"/>
+
+            <ItemsControl>
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Columns="2" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <!-- Отзыв 1 -->
+                <Border Background="White" Padding="20" Margin="0,0,10,15" CornerRadius="10">
+                    <StackPanel>
+                        <TextBlock Text="⭐⭐⭐⭐⭐" FontSize="12" Foreground="#F2B5B8" Margin="0,0,0,8"/>
+                        <TextBlock Text="«Заказывала корм для своего кота. Доставили очень быстро, всё свежее, кот доволен! Отдельное спасибо за бережную упаковку.»" FontSize="12" FontStyle="Italic" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                        <TextBlock Text="— Анна С." FontWeight="Bold" FontSize="12" Foreground="{StaticResource ColorHeaderBg}"/>
+                    </StackPanel>
+                </Border>
+                <!-- Отзыв 2 -->
+                <Border Background="White" Padding="20" Margin="10,0,0,15" CornerRadius="10">
+                    <StackPanel>
+                        <TextBlock Text="⭐⭐⭐⭐⭐" FontSize="12" Foreground="#F2B5B8" Margin="0,0,0,8"/>
+                        <TextBlock Text="«Отличный магазин! Помогли подобрать игрушки для щенка, проконсультировали по питанию. Видно, что здесь работают люди, которые любят животных.»" FontSize="12" FontStyle="Italic" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                        <TextBlock Text="— Дмитрий К." FontWeight="Bold" FontSize="12" Foreground="{StaticResource ColorHeaderBg}"/>
+                    </StackPanel>
+                </Border>
+                <!-- Отзыв 3 -->
+                <Border Background="White" Padding="20" Margin="0,0,10,15" CornerRadius="10">
+                    <StackPanel>
+                        <TextBlock Text="⭐⭐⭐⭐⭐" FontSize="12" Foreground="#F2B5B8" Margin="0,0,0,8"/>
+                        <TextBlock Text="«Огромный выбор лежанок. Выбрала идеальную для своего мопса. Спасибо за быструю доставку и вежливого курьера!»" FontSize="12" FontStyle="Italic" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                        <TextBlock Text="— Елена В." FontWeight="Bold" FontSize="12" Foreground="{StaticResource ColorHeaderBg}"/>
+                    </StackPanel>
+                </Border>
+                <!-- Отзыв 4 -->
+                <Border Background="White" Padding="20" Margin="10,0,0,15" CornerRadius="10">
+                    <StackPanel>
+                        <TextBlock Text="⭐⭐⭐⭐" FontSize="12" Foreground="#F2B5B8" Margin="0,0,0,8"/>
+                        <TextBlock Text="«Хороший ассортимент, но хотелось бы больше вариантов для попугаев. В остальном всё супер, цены приятные.»" FontSize="12" FontStyle="Italic" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                        <TextBlock Text="— Игорь П." FontWeight="Bold" FontSize="12" Foreground="{StaticResource ColorHeaderBg}"/>
+                    </StackPanel>
+                </Border>
+                <!-- Отзыв 5 -->
+                <Border Background="White" Padding="20" Margin="0,0,10,15" CornerRadius="10">
+                    <StackPanel>
+                        <TextBlock Text="⭐⭐⭐⭐⭐" FontSize="12" Foreground="#F2B5B8" Margin="0,0,0,8"/>
+                        <TextBlock Text="«Заказываю здесь уже третий раз. Всегда всё в наличии, быстро собирают заказ. Очень рада, что нашла этот магазин!»" FontSize="12" FontStyle="Italic" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                        <TextBlock Text="— Мария Л." FontWeight="Bold" FontSize="12" Foreground="{StaticResource ColorHeaderBg}"/>
+                    </StackPanel>
+                </Border>
+                <!-- Отзыв 6 -->
+                <Border Background="White" Padding="20" Margin="10,0,0,15" CornerRadius="10">
+                    <StackPanel>
+                        <TextBlock Text="⭐⭐⭐⭐⭐" FontSize="12" Foreground="#F2B5B8" Margin="0,0,0,8"/>
+                        <TextBlock Text="«Отличные консультанты. Помогли разобраться с выбором корма для котенка, объяснили все нюансы. Спасибо!»" FontSize="12" FontStyle="Italic" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                        <TextBlock Text="— Олег Т." FontWeight="Bold" FontSize="12" Foreground="{StaticResource ColorHeaderBg}"/>
+                    </StackPanel>
+                </Border>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

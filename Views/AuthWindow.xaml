@@ -1,0 +1,82 @@
+﻿<Window x:Class="BureauOfCare.Views.AuthWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Бюро заботы - Вход" Height="600" Width="400"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource ColorBackground}"
+        FontFamily="{StaticResource Montserrat}">
+
+    <!-- Ресурсы для анимации кнопки -->
+    <Window.Resources>
+        <Style x:Key="AnimatedButton" TargetType="Button">
+            <Setter Property="Foreground" Value="{StaticResource ColorDarkText}"/>
+            <Setter Property="Background" Value="{StaticResource ColorAccentPink}"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="{TemplateBinding Background}">
+                            <TextBlock x:Name="textBlock" Text="{TemplateBinding Content}" 
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" 
+                                       Foreground="{TemplateBinding Foreground}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <!-- Анимация цвета фона при наведении (плавный переход) -->
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <ColorAnimation Storyboard.TargetName="border" Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)" To="#193737" Duration="0:0:0.3" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <ColorAnimation Storyboard.TargetName="border" Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)" To="#F2B5B8" Duration="0:0:0.3" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                                <!-- Текст становится белым при наведении -->
+                                <Setter TargetName="textBlock" Property="Foreground" Value="White"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <StackPanel VerticalAlignment="Center" Margin="40">
+            <!-- Заголовок (Playfair) -->
+            <TextBlock Text="Бюро заботы" FontFamily="{StaticResource Playfair}" FontSize="36" FontWeight="Bold" Foreground="{StaticResource ColorDarkText}" 
+                       HorizontalAlignment="Center"/>
+
+            <!-- Лапка -->
+            <TextBlock Text="🐾" FontSize="29" Foreground="{StaticResource ColorAccentPink}" 
+                       HorizontalAlignment="Center" Margin="0,15,0,15"/>
+
+            <!-- Подзаголовок (Montserrat) -->
+            <TextBlock Text="Вход в личный кабинет" FontSize="16" Foreground="{StaticResource ColorHeaderBg}" 
+                       HorizontalAlignment="Center" Margin="0,0,0,30"/>
+
+            <!-- Поле логина -->
+            <TextBlock Text="Логин:" Foreground="{StaticResource ColorDarkText}" Margin="0,0,0,5"/>
+            <TextBox x:Name="LoginTextBox" Height="40" FontSize="16" Padding="10,0" Margin="0,0,0,20" VerticalContentAlignment="Center"/>
+
+            <!-- Поле пароля -->
+            <TextBlock Text="Пароль:" Foreground="{StaticResource ColorDarkText}" Margin="0,0,0,5"/>
+            <PasswordBox x:Name="PasswordBox" Height="40" FontSize="16" Padding="10,0" Margin="0,0,0,30" VerticalContentAlignment="Center"/>
+
+            <!-- Кнопка Войти с анимацией -->
+            <Button Content="Войти" Height="45" Style="{StaticResource AnimatedButton}" Click="LoginButton_Click" Margin="0,0,0,15"/>
+
+            <!-- Кнопка Регистрация -->
+            <Button Content="Зарегистрироваться" Height="45" Background="Transparent" Foreground="{StaticResource ColorHeaderBg}" 
+                    FontSize="16" BorderThickness="0" Cursor="Hand" Click="RegisterButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
